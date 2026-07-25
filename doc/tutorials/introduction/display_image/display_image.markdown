@@ -115,8 +115,10 @@ Because we want our window to be displayed until the user presses a key (otherwi
 end far too quickly), we use the @ref cv::waitKey function whose only parameter is just how long
 should it wait for a user input (measured in milliseconds). Zero means to wait forever.
 The return value is the key that was pressed.
-After the program finishes, HighGUI windows are closed automatically, so an explicit
-@ref cv::destroyWindow or @ref cv::destroyAllWindows call is not required in this short example.
+You can call @ref cv::destroyWindow or @ref cv::destroyAllWindows to close the window and
+de-allocate any associated memory usage. For a simple program, you do not really have to call
+these functions because all the resources and windows of the application are closed
+automatically by the operating system upon exit.
 
 @add_toggle_cpp
 @snippet cpp/tutorial_code/introduction/display_image/display_image.cpp imshow
